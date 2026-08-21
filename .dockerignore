@@ -1,0 +1,52 @@
+# Hermes Agent on Railway - .dockerignore
+
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+.pytest_cache
+.coverage
+htmlcov
+.tox
+.nox
+.mypy_cache
+*.egg-info
+dist
+build
+
+# Virtual environments
+venv
+env
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Railway
+railway.toml
+README_DEPLOY.md
+.env.example
+
+# Local development
+data/
+hermes-config/

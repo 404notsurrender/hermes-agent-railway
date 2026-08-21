@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  hermes:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hermes-agent-local
+    ports:
+      - "8000:8000"
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - PHOTON_CONFIG=${PHOTON_CONFIG}
+      - HERMES_CONFIG_DIR=/data/hermes
+      - HERMES_DATA_DIR=/data/hermes
+      - PORT=8000
+    volumes:
+      - hermes-data:/data/hermes
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  hermes-data:
+    driver: local

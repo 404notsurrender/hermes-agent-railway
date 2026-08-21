@@ -1,0 +1,16 @@
+# Core web framework for health checks
+fastapi==0.110.0
+uvicorn==0.28.0
+httpx==0.26.0
+
+# Hermes Agent - install from PyPI if available, otherwise will need local source
+# hermes-agent  # Uncomment when available on PyPI
+
+# Additional dependencies for Hermes
+pydantic==2.6.0
+pydantic-settings==2.2.0
+pyyaml==6.0.1
+python-dotenv==1.0.1
+
+# For async subprocess management
+asyncio-subprocess==1.0.0
